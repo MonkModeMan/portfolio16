@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>portfolio16 | CI/CD Pipeline Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="intro">
+          <p class="eyebrow">portfolio16</p>
+          <h1 id="app-title">CI/CD Pipeline Lab</h1>
+          <p>
+            コード変更が GitHub に届いてから、本番公開されるまでの流れを操作して理解するミニ Web アプリです。
+          </p>
+        </div>
+
+        <div class="control-panel" aria-label="パイプライン操作">
+          <div class="field-group">
+            <label for="commitMessage">今回の変更内容</label>
+            <input id="commitMessage" type="text" value="ログイン画面の文言を修正" maxlength="48" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="targetEnv">デプロイ先</label>
+              <select id="targetEnv">
+                <option value="staging">staging</option>
+                <option value="production">production</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="deployMode">CD の方式</label>
+              <select id="deployMode">
+                <option value="delivery">Delivery: 最後は承認</option>
+                <option value="deployment">Deployment: 自動公開</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="switches" aria-label="失敗条件">
+            <label class="switch">
+              <input id="breakTests" type="checkbox" />
+              <span>テストを失敗させる</span>
+            </label>
+            <label class="switch">
+              <input id="breakBuild" type="checkbox" />
+              <span>ビルドを失敗させる</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="runButton" type="button">パイプラインを実行</button>
+            <button id="approveButton" class="secondary" type="button" disabled>本番反映を承認</button>
+            <button id="resetButton" class="ghost" type="button">リセット</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pipeline" aria-label="CI/CD パイプライン">
+        <article class="stage" data-stage="commit">
+          <span class="stage-index">1</span>
+          <h2>Commit</h2>
+          <p>変更を Git に記録し、GitHub に push する。</p>
+          <strong class="stage-status">待機中</strong>
+        </article>
+
+        <article class="stage" data-stage="test">
+          <span class="stage-index">2</span>
+          <h2>CI: Test</h2>
+          <p>テスト、Lint、型チェックで壊れていないか確認する。</p>
+          <strong class="stage-status">待機中</strong>
+        </article>
+
+        <article class="stage" data-stage="build">
+          <span class="stage-index">3</span>
+          <h2>CI: Build</h2>
+          <p>公開できる形にアプリを組み立てる。</p>
+          <strong class="stage-status">待機中</strong>
+        </article>
+
+        <article class="stage" data-stage="deploy">
+          <span class="stage-index">4</span>
+          <h2>CD: Deploy</h2>
+          <p>確認済みの成果物だけを環境へ反映する。</p>
+          <strong class="stage-status">待機中</strong>
+        </article>
+      </section>
+
+      <section class="result-grid">
+        <div class="readout">
+          <h2>実行ログ</h2>
+          <ol id="logList" class="log-list" aria-live="polite"></ol>
+        </div>
+
+        <div class="readout">
+          <h2>いま起きていること</h2>
+          <p id="lessonText">
+            変更内容と条件を決めて、パイプラインを実行してください。CI が成功したものだけが CD に進みます。
+          </p>
+          <div class="compare">
+            <div>
+              <span>手作業デプロイ</span>
+              <strong>人が毎回判断</strong>
+            </div>
+            <div>
+              <span>CI/CD</span>
+              <strong>手順を仕組み化</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
